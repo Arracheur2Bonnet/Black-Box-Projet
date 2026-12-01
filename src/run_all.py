@@ -23,6 +23,7 @@ STEPS = [
     ("E2a", "e2a_unemployment.py"),
     ("E2b", "e2b_electricity.py"),
     ("E3", "e3_rashomon.py"),
+    ("Neural network (added after the oral)", "neural_network.py"),
     ("Report figures", "report_figures.py"),
 ]
 

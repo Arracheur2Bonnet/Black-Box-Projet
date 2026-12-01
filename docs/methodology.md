@@ -365,6 +365,29 @@ effect; it does not measure it.
   of the rows, and for 16% when all see every row.
 - SHAP describes what a model does, not what causes re-arrest.
 
+## A neural network as a second black box (added after the oral presentation)
+
+Script: `src/neural_network.py`
+
+After the oral presentation, the question was raised whether a neural
+network, another kind of black box, would do better than the gradient
+boosting. We added one to E1 and E2b with the protocol of each experiment.
+
+- **E1.** A multilayer perceptron (scikit-learn), after scaling the inputs,
+  with six candidate settings (one or two hidden layers, two strengths of
+  penalty), chosen by the same nested cross-validation as the other models.
+- **E2b.** A multilayer perceptron for regression. The half-hour and the day of
+  the week are given as categories, the other inputs and the demand are
+  scaled. The setting is chosen among six on the last eight weeks of 2013, and
+  the network is refitted at the start of each month of 2014.
+- In both experiments the bootstrap resamples are those of the experiment, so
+  that the gaps with the other models are paired.
+
+Limits: the network was added after the results of the other models were
+known, and only six settings were tried. On data sets of this size, tree
+ensembles are usually the stronger black box on tables (Grinsztajn et al.,
+2022), which is why the gradient boosting was chosen first.
+
 ## References
 
 - Angelino, E., Larus-Stone, N., Alabi, D., Seltzer, M. and Rudin, C. (2018).
@@ -381,6 +404,9 @@ effect; it does not measure it.
 - Fan, S. and Hyndman, R. J. (2012). Short-term load forecasting based on a
   semi-parametric additive model. *IEEE Transactions on Power Systems* 27(1),
   134–141.
+- Grinsztajn, L., Oyallon, E. and Varoquaux, G. (2022). Why do tree-based models
+  still outperform deep learning on typical tabular data? *Advances in Neural
+  Information Processing Systems* 35, Datasets and Benchmarks Track.
 - Hyndman, R. J. and Athanasopoulos, G. (2021). *Forecasting: Principles and
   Practice*, 3rd edition. OTexts.
 - Lundberg, S. and Lee, S.-I. (2017). A unified approach to interpreting model

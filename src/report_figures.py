@@ -117,7 +117,7 @@ def figure_e2a():
     results = pd.read_csv(OUTPUT_DIR / "e2a_results.csv")
     error = results[results["period"] == "without Covid period"].set_index("method")["rmse"]
 
-    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 1.75))
+    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 1.65))
     # Shaded: the US recessions as dated by the NBER (July 1990 to March 1991,
     # March to November 2001, December 2007 to June 2009).
     for start, end in (("1990-07", "1991-03"), ("2001-03", "2001-11"), ("2007-12", "2009-06")):
@@ -158,7 +158,7 @@ def figure_e2b():
     rows = [(label, color, *results.loc[key, ["mape", "mape_low", "mape_high"]]) for key, label, color in spec]
     coefficients = pd.read_csv(OUTPUT_DIR / "e2b_halfhour_coefficients.csv")
 
-    fig, (left, right) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 1.95), gridspec_kw={"width_ratios": [1.75, 1]})
+    fig, (left, right) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 1.8), gridspec_kw={"width_ratios": [1.75, 1]})
     bars_with_intervals(left, rows, 0, "{:.1f}%")
     left.axhline(1.5, color=MUTE, linewidth=0.6, linestyle=":")   # the two models below were added after review
     left.set_xlim(0, 10.6)

@@ -31,6 +31,7 @@ additive models as interpretable.
 | E2a | Does the black box win at forecasting unemployment? | US unemployment rate 12 months ahead, FRED-MD panel of monthly macroeconomic series | Naive forecast, autoregressive model, sparse linear model, gradient boosting | `src/e2a_unemployment.py` | 1.5 to 3 min |
 | E2b | Does the black box win at forecasting electricity demand? | Half-hourly electricity demand of Victoria (Australia), one day ahead | Naive forecast, linear regression, additive model, the same two fitted per half-hour, gradient boosting | `src/e2b_electricity.py` | 3 to 10 min |
 | E3 | Do equally accurate models give the same explanation and the same decision? | Same as E1 | 50 gradient boosting models with nearly the same accuracy; as a control, logistic regressions drawn in two ways | `src/e3_rashomon.py` | 1 min |
+| NN | Would a neural network do better than the gradient boosting? (added after the oral) | Same as E1 and E2b | Multilayer perceptron, same protocol | `src/neural_network.py` | 15 min |
 
 The protocol of each experiment and its limits are described in
 [docs/methodology.md](docs/methodology.md). The result tables are in
@@ -63,10 +64,15 @@ The protocol of each experiment and its limits are described in
   models, not from the explanations. These shares depend on what "equally
   good" means: counted over all the boostings within 0.01 of AUC the share is 25%, and asking also for a good Brier score brings it down to between 9% and 17%.
 
+- **Neural network (added after the oral).** On the recidivism data, a neural
+  network does as well as the gradient boosting, not better. On electricity
+  demand, the largest data set, it is the most accurate model (2.66% of error),
+  0.56 point ahead of the regression per half-hour.
+
 Taken together, interpretability cost little in our tests once the readable
 model was built with the same care as the black box: less than one point of
 accuracy on recidivism, nothing on unemployment, 0.3 point of error on
-electricity; the black box found by
+electricity (0.6 point against the neural network); the black box found by
 itself a structure that the readable model needed from domain knowledge. It is
 for the black box to show its advantage, against a readable model built with
 the same effort.
@@ -111,6 +117,7 @@ src/common.py       seed, folders, bootstrap helpers
 src/data.py         download and preparation of the data sets
 src/e*.py           one script per experiment
 src/report_figures.py   figures of the written report
+src/neural_network.py   neural network as a second black box (E1, E2b)
 src/run_all.py      runs everything and prints the time of each step
 docs/               methodology and results
 ```

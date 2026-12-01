@@ -357,3 +357,48 @@ SHAP value is the number of priors (+1.94 against -1.00 for age). Model B (AUC
 +1.18 for priors). He is the most extreme disagreement found by searching all
 pairs of models and all people: he illustrates the effect, he does not measure
 it.
+
+## A neural network as a second black box (added after the oral presentation)
+
+Script: `src/neural_network.py`, which writes `outputs/nn_e1_results.csv`,
+`nn_e1_gaps.csv`, `nn_e2b_results.csv`, `nn_e2b_gaps.csv` and `nn_models.txt`.
+Run time: about 15 minutes.
+
+The network gets the same information, the same tuning effort (six candidate
+settings) and the same bootstrap resamples as the gradient boosting of each
+experiment, so the gaps are paired. E2a is left out: 429 forecasts are far too
+few to train a network.
+
+E1, COMPAS (6,172 people):
+
+| Model | AUC | Accuracy | Brier score |
+|---|---|---|---|
+| Neural network | 0.734 [0.721, 0.747] | 0.682 [0.670, 0.695] | 0.207 [0.203, 0.211] |
+| Gradient boosting | 0.736 [0.723, 0.748] | 0.683 [0.671, 0.694] | 0.206 [0.202, 0.211] |
+| Sparse logistic regression | 0.731 [0.718, 0.744] | 0.674 [0.663, 0.686] | 0.212 [0.208, 0.215] |
+
+| Neural network minus | AUC gap | Accuracy gap | Brier gap |
+|---|---|---|---|
+| Gradient boosting | -0.002 [-0.005, 0.003] | -0.000 [-0.006, 0.006] | 0.001 [-0.001, 0.002] |
+| Sparse logistic regression | 0.003 [0.000, 0.006] | 0.008 [0.001, 0.015] | -0.005 [-0.006, -0.003] |
+
+E2b, electricity demand (52,608 half-hours, test on the 17,520 of 2014): the
+network has a MAPE of 2.66% [2.37, 2.93] and an RMSE of 183 MWh [155, 208].
+
+| Neural network minus | MAPE gap (points) |
+|---|---|
+| Gradient boosting | -0.26 [-0.37, -0.14] |
+| Additive model per half-hour | -0.34 [-0.44, -0.20] |
+| Linear regression per half-hour | -0.56 [-0.68, -0.40] |
+| Linear regression | -2.39 [-2.68, -2.17] |
+
+What the numbers show:
+
+- On COMPAS, the network does as well as the gradient boosting and not better.
+  Both black boxes are slightly ahead of the logistic regression.
+- On electricity demand, the network is the most accurate model, ahead of the
+  gradient boosting. The best readable model within our criterion, the
+  regression per half-hour, is 0.56 point behind it, about a fifth of its error.
+- The size of the data matters. On tabular data of medium size, tree ensembles
+  usually match or beat neural networks (Grinsztajn et al., 2022); the network
+  gains only on the largest of our data sets.
