@@ -139,7 +139,8 @@ def figure_e2a():
             label=f"gradient boosting (black box): {error['Gradient boosting']:.2f}")
     ax.set_ylim(2.5, 12)
     ax.set_xlim(dates[0], dates[-1])
-    ax.set_ylabel("unemployment rate (%)")
+    ax.set_yticks([4, 6, 8, 10, 12])
+    ax.set_ylabel("rate (%)")
     ax.legend(frameon=False, fontsize=7.5, loc="upper left", ncols=4, bbox_to_anchor=(-0.01, 1.22), handlelength=1.6,
               columnspacing=1.1, labelcolor=MUTE)
     fig.tight_layout(pad=0.4)
@@ -156,11 +157,14 @@ def figure_e2b():
             ("Linear regression per half-hour", "Linear regression per half-hour", INTERPRETABLE),
             ("Additive model per half-hour", "Additive model per half-hour", ADDITIVE)]
     rows = [(label, color, *results.loc[key, ["mape", "mape_low", "mape_high"]]) for key, label, color in spec]
+    # the neural network was added after the oral presentation (src/neural_network.py)
+    network = pd.read_csv(OUTPUT_DIR / "nn_e2b_results.csv").set_index("method").loc["Neural network"]
+    rows.append(("Neural network", BLACK_BOX, *network[["mape", "mape_low", "mape_high"]]))
     coefficients = pd.read_csv(OUTPUT_DIR / "e2b_halfhour_coefficients.csv")
 
-    fig, (left, right) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 1.8), gridspec_kw={"width_ratios": [1.75, 1]})
+    fig, (left, right) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 1.95), gridspec_kw={"width_ratios": [1.75, 1]})
     bars_with_intervals(left, rows, 0, "{:.1f}%")
-    left.axhline(1.5, color=MUTE, linewidth=0.6, linestyle=":")   # the two models below were added after review
+    left.axhline(2.5, color=MUTE, linewidth=0.6, linestyle=":")   # the three models below were added later
     left.set_xlim(0, 10.6)
     left.set_xticks([0, 2, 4, 6, 8], ["0%", "2%", "4%", "6%", "8%"])
     left.set_xlabel("average forecast error (lower is better)")
