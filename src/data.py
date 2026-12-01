@@ -3,6 +3,7 @@
 The raw files are saved in the local `data/` folder, which is not committed.
 """
 
+import hashlib
 import urllib.request
 
 import numpy as np
@@ -34,13 +35,18 @@ COMPAS_FORBIDDEN_PREFIXES = ("decile_score", "score_text", "is_recid", "r_", "vr
                              "v_decile_score", "v_score_text", "race")
 
 
-def download(url, filename):
+def download(url, filename, sha256):
     """Download `url` into data/`filename` unless the file is already there."""
     DATA_DIR.mkdir(exist_ok=True)
     path = DATA_DIR / filename
     if not path.exists():
         print(f"Downloading {url}")
         urllib.request.urlretrieve(url, path)
+    # The fingerprint proves that the file is the one our results were computed
+    # on; if a source moves, a copy found elsewhere can be checked the same way.
+    found = hashlib.sha256(path.read_bytes()).hexdigest()
+    if found != sha256:
+        raise ValueError(f"{path} is not the file used for the results (SHA-256 {found})")
     return path
 
 
@@ -51,7 +57,8 @@ def load_compas():
     `two_year_recid` (1 = re-arrested within two years) and `decile_score`
     (the COMPAS score from 1 to 10, kept only as a reference to compare with).
     """
-    raw = pd.read_csv(download(COMPAS_URL, "compas-scores-two-years.csv"))
+    raw = pd.read_csv(download(COMPAS_URL, "compas-scores-two-years.csv",
+                               "c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d"))
 
     # Filter used by ProPublica in their analysis: keep people whose COMPAS
     # screening is within 30 days of the arrest, with a known recidivism status,
@@ -120,7 +127,8 @@ def load_fred_md():
     The panel keeps the series that have no missing value between January 1960
     and September 2025 after transformation (119 of the 126 series).
     """
-    raw = pd.read_csv(download(FRED_MD_URL, "fred-md-2026-09.csv"))
+    raw = pd.read_csv(download(FRED_MD_URL, "fred-md-2026-09.csv",
+                               "d6e239038afbdbf4667c2a63c13c942817bc196fedab4355cd7e0d353ecdd65d"))
     codes = raw.iloc[0, 1:].astype(int)
     values = raw.iloc[1:].dropna(subset=["sasdate"])
     values.index = pd.PeriodIndex(pd.to_datetime(values["sasdate"], format="%m/%d/%Y"), freq="M")
@@ -148,7 +156,8 @@ def load_vic_electricity():
     according to the source), `temperature` (Melbourne, degrees Celsius) and
     `holiday` (1 on public holidays in Victoria).
     """
-    raw = pd.read_csv(download(VIC_ELEC_URL, "vic_electricity.csv"))
+    raw = pd.read_csv(download(VIC_ELEC_URL, "vic_electricity.csv",
+                               "6fa81bc3552f8822e984900f727584b82b3f10f41d78a1a0cdda2879a29a122e"))
     time = pd.to_datetime(raw["Time"], utc=True).dt.tz_convert("Australia/Melbourne")
     data = pd.DataFrame({
         "time": time,

@@ -1,0 +1,7 @@
+method,mape,mape_low,mape_high,rmse,rmse_low,rmse_high
+Naive (same time last week),7.0568,5.7213,8.7216,613.4849,428.1642,801.012
+Linear regression,5.0565,4.6352,5.4938,322.3906,282.7892,367.3415
+Additive model,4.4956,4.0757,4.8595,276.6724,243.1058,310.2376
+Linear regression per half-hour,3.2287,2.9019,3.4622,219.2122,188.955,245.6648
+Additive model per half-hour,3.0051,2.6319,3.295,208.4566,170.412,244.1087
+Gradient boosting,2.9248,2.566,3.2413,208.2526,171.8172,241.03

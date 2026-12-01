@@ -1,0 +1,46 @@
+== Sparse logistic regression ==
+chosen settings: {'logisticregression__C': 0.01}
+settings chosen in the 10 outer folds: {'logisticregression__C': 0.01}: 10 times
+log-odds of re-arrest = +0.378
+    -0.036 x age
+    +0.168 x male
+    +0.138 x priors_count
+    (unused) juv_fel_count
+    (unused) juv_misd_count
+    +0.137 x juv_other_count
+    +0.116 x felony_charge
+variables used: 5 of 7
+
+== Decision tree (depth <= 3) ==
+chosen settings: {'max_depth': 3, 'min_samples_leaf': 100}
+settings chosen in the 10 outer folds: {'max_depth': 3, 'min_samples_leaf': 100}: 6 times, {'max_depth': 3, 'min_samples_leaf': 25}: 4 times
+|--- priors_count <= 2.50
+|   |--- age <= 22.50
+|   |   |--- age <= 20.50
+|   |   |   |--- class: 1
+|   |   |--- age >  20.50
+|   |   |   |--- class: 1
+|   |--- age >  22.50
+|   |   |--- priors_count <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- priors_count >  0.50
+|   |   |   |--- class: 0
+|--- priors_count >  2.50
+|   |--- age <= 33.50
+|   |   |--- priors_count <= 7.50
+|   |   |   |--- class: 1
+|   |   |--- priors_count >  7.50
+|   |   |   |--- class: 1
+|   |--- age >  33.50
+|   |   |--- priors_count <= 6.50
+|   |   |   |--- class: 0
+|   |   |--- priors_count >  6.50
+|   |   |   |--- class: 1
+
+number of leaves: 8
+
+== Gradient boosting ==
+chosen settings: {'n_estimators': 300, 'num_leaves': 2}
+settings chosen in the 10 outer folds: {'n_estimators': 300, 'num_leaves': 2}: 8 times, {'n_estimators': 100, 'num_leaves': 4}: 2 times
+sum of 300 trees with 2 leaves each: no short formula
+a tree with two leaves uses one variable, so this model adds one curve per variable and combines none: it is an additive model, of the kind counted as readable in E2b

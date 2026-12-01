@@ -1,0 +1,5 @@
+comparison,people_with_a_different_answer,share,share_low,share_high,mean_absolute_risk_gap,share_of_them_with_both_risks_from_0.4_to_0.6
+Gradient boosting vs Sparse logistic regression,506,0.081983,0.075016,0.088468,0.065188,0.796443
+Gradient boosting vs Decision tree (depth <= 3),663,0.107421,0.099806,0.114874,0.067293,0.577677
+Gradient boosting vs COMPAS score,1581,0.256157,0.245301,0.266858,,
+Gradient boosting vs Rudin (2019) rule list,849,0.137557,0.128803,0.145662,,

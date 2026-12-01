@@ -1,0 +1,9 @@
+comparison,mape_gap,mape_gap_low,mape_gap_high,rmse_gap,rmse_gap_low,rmse_gap_high
+Gradient boosting minus Additive model,-1.5708,-1.7017,-1.4114,-68.4198,-81.6068,-56.3298
+Gradient boosting minus Linear regression,-2.1317,-2.3798,-1.9474,-114.138,-137.9386,-99.038
+Additive model minus Linear regression,-0.5608,-0.8042,-0.3911,-45.7182,-68.9891,-29.8785
+Gradient boosting minus Naive (same time last week),-4.132,-5.5466,-3.068,-405.2324,-567.5968,-248.6336
+Gradient boosting minus Linear regression per half-hour,-0.3039,-0.4367,-0.1143,-10.9596,-23.17,1.4824
+Gradient boosting minus Additive model per half-hour,-0.0803,-0.1764,0.053,-0.204,-14.7482,14.5748
+Linear regression per half-hour minus Linear regression,-1.8277,-2.1245,-1.6505,-103.1785,-127.8823,-87.101
+Additive model per half-hour minus Additive model,-1.4905,-1.6237,-1.3678,-68.2159,-79.3825,-57.9805

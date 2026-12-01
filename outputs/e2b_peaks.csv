@@ -1,0 +1,7 @@
+method,mape,mean_error_percent
+Naive (same time last week),33.5032,-33.5032
+Linear regression,9.4836,-8.9516
+Additive model,9.0383,-7.4067
+Linear regression per half-hour,6.9866,-6.7556
+Additive model per half-hour,7.7968,-6.8671
+Gradient boosting,7.4737,-6.5724

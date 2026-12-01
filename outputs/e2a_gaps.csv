@@ -1,0 +1,13 @@
+period,comparison,rmse_gap,rmse_gap_low,rmse_gap_high
+all months,Gradient boosting minus Sparse linear model,-0.0224,-0.1721,0.1489
+all months,Gradient boosting minus Autoregressive model,-0.3173,-0.8849,0.2083
+all months,Gradient boosting minus Naive (no change),-0.0175,-0.1613,0.1251
+all months,Sparse linear model minus Autoregressive model,-0.2949,-0.7813,0.1939
+all months,Sparse linear model minus Naive (no change),0.0049,-0.0778,0.0555
+all months,Autoregressive model minus Naive (no change),0.2998,-0.201,0.8155
+without Covid period,Gradient boosting minus Sparse linear model,0.0406,-0.18,0.2531
+without Covid period,Gradient boosting minus Autoregressive model,0.1532,-0.0331,0.3008
+without Covid period,Gradient boosting minus Naive (no change),0.0104,-0.1905,0.2009
+without Covid period,Sparse linear model minus Autoregressive model,0.1126,-0.0243,0.2223
+without Covid period,Sparse linear model minus Naive (no change),-0.0302,-0.1103,0.0253
+without Covid period,Autoregressive model minus Naive (no change),-0.1428,-0.2281,-0.041

@@ -1,0 +1,8 @@
+variable,value for this person,SHAP in model A,SHAP in model B
+age,61,-0.997,-1.333
+male,1,0.036,0.021
+priors_count,20,1.938,1.177
+juv_fel_count,0,-0.006,-0.006
+juv_misd_count,0,0.021,0.033
+juv_other_count,0,-0.032,-0.031
+felony_charge,0,-0.115,-0.338

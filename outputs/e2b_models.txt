@@ -1,0 +1,37 @@
+== Linear regression ==
+demand = +232.5
+    +542.589 x workday
+    -389.339 x workday_yesterday
+    +48.951 x heating_degrees
+    +91.457 x cooling_degrees
+    -22.659 x heating_degrees_yesterday
+    -43.132 x cooling_degrees_yesterday
+    +0.656 x demand_yesterday
+    +0.262 x demand_last_week
+    -0.025 x demand_yesterday_mean
+
+== Additive model ==
+sum of 4000 trees with two leaves: one curve per input (see e2b_curves.csv)
+range of each curve (highest effect minus lowest effect on demand):
+      3176.9 for temperature
+      1728.3 for demand_yesterday
+       788.5 for demand_yesterday_mean
+       771.6 for demand_last_week
+       598.7 for half_hour
+       591.5 for workday
+       548.0 for temperature_yesterday
+       241.8 for workday_yesterday
+       203.0 for day_of_week
+validation RMSE of the six candidates: 250 trees: 330.8, 500 trees: 316.3, 1000 trees: 304.9, 2000 trees: 297.7, 4000 trees: 294.3, 8000 trees: 294.9
+
+== Linear regression per half-hour (added after review) ==
+48 equations, one per half-hour, each with the same 9 variables (see e2b_halfhour_coefficients.csv)
+extra demand per degree above 18 C: from 26.8 MWh (half-hour 12) to 113.9 MWh (half-hour 32); half-hour 0 = midnight
+
+== Additive model per half-hour (added after review) ==
+sum of 4000 trees with three leaves, each using the half-hour and one other input: one map (half-hour x input) per input
+validation RMSE of the six candidates: 250 trees: 291.1, 500 trees: 267.0, 1000 trees: 247.1, 2000 trees: 237.0, 4000 trees: 233.7, 8000 trees: 234.0
+
+== Gradient boosting ==
+sum of 1000 trees with 8 leaves each: no short formula
+validation RMSE of the six candidates: 300 trees of 8 leaves: 231.1, 1000 trees of 8 leaves: 217.0, 300 trees of 31 leaves: 217.1, 1000 trees of 31 leaves: 217.3, 300 trees of 127 leaves: 224.6, 1000 trees of 127 leaves: 225.4

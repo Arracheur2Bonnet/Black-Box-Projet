@@ -1,0 +1,3 @@
+model,auc,predicted_risk
+A,0.727,0.65
+B,0.721,0.34

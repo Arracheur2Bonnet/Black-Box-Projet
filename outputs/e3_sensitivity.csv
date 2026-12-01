@@ -1,0 +1,5 @@
+definition of equally good,models,share of people whose yes/no prediction differs between models,share of people whose yes/no prediction differs between two models
+AUC within 0.01 of the best,144,0.2505,0.0404
+AUC within 0.01 and Brier score within 0.001 of the best,44,0.0896,0.0178
+AUC within 0.01 and Brier score within 0.002 of the best,83,0.1091,0.0223
+AUC within 0.01 and Brier score within 0.005 of the best,126,0.1652,0.031

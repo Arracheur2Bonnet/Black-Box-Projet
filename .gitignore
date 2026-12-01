@@ -1,7 +1,9 @@
 # Data are downloaded by the scripts, never committed
 data/
-# Figures and result files are produced locally by the scripts
-outputs/
+# Result tables are committed so that the numbers can be checked without a run;
+# figures are redrawn by the scripts
+outputs/*.png
+outputs/report/
 # Python
 __pycache__/
 *.pyc

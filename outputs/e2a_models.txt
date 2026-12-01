@@ -1,0 +1,34 @@
+== Autoregressive model ==
+change over the next 12 months = +1.907
+    -0.243 x current unemployment rate
+    -0.035 x unemployment rate 1 month(s) ago
+    +0.068 x unemployment rate 2 month(s) ago
+    -0.023 x unemployment rate 3 month(s) ago
+    +0.058 x unemployment rate 4 month(s) ago
+    -0.153 x unemployment rate 5 month(s) ago
+
+== Sparse linear model (5 series used) ==
+change over the next 12 months = +0.473
+    (effect of a one-standard-deviation rise of each series, largest first)
+    -0.126 for UNRATE_level
+    -0.107 for T5YFFM
+    -0.085 for M2REAL
+    -0.057 for T1YFFM
+    -0.056 for TB3SMFFM
+number of series chosen over the yearly refits: 1 series: 11 times, 2 series: 5 times, 3 series: 2 times, 5 series: 3 times, 8 series: 2 times, 10 series: 13 times
+
+== Gradient boosting ==
+chosen settings: {'num_leaves': 2, 'n_estimators': 300}
+sum of 300 trees using 41 of the 120 inputs: not readable directly
+ten inputs with the largest average absolute SHAP value:
+    0.251 for T5YFFM
+    0.204 for UNRATE_level
+    0.096 for USTRADE
+    0.086 for PAYEMS
+    0.078 for AAAFFM
+    0.071 for HWI
+    0.068 for TB3SMFFM
+    0.052 for AMDMUOx
+    0.047 for PERMITS
+    0.045 for HOUSTMW
+settings chosen over the yearly refits: {'num_leaves': 4, 'n_estimators': 300}: 14 times, {'num_leaves': 8, 'n_estimators': 300}: 10 times, {'num_leaves': 8, 'n_estimators': 100}: 5 times, {'num_leaves': 4, 'n_estimators': 100}: 4 times, {'num_leaves': 2, 'n_estimators': 300}: 3 times

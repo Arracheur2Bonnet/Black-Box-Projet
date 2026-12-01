@@ -1,0 +1,3 @@
+comparison,auc_gap,auc_gap_low,auc_gap_high,accuracy_gap,accuracy_gap_low,accuracy_gap_high,brier_gap,brier_gap_low,brier_gap_high
+Neural network minus Gradient boosting,-0.001618,-0.005424,0.00252,-0.000162,-0.006485,0.006161,0.000733,-0.000601,0.002055
+Neural network minus Sparse logistic regression,0.003349,0.000377,0.006307,0.008263,0.001296,0.015392,-0.004948,-0.006457,-0.003391

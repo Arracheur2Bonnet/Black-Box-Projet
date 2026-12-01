@@ -1,0 +1,6 @@
+model,kind,auc,auc_low,auc_high,accuracy,accuracy_low,accuracy_high,brier,brier_low,brier_high
+Sparse logistic regression,interpretable,0.730701,0.718228,0.743919,0.674174,0.66267,0.686001,0.21199,0.208449,0.215347
+Decision tree (depth <= 3),interpretable,0.707782,0.693937,0.720848,0.669799,0.658291,0.681789,0.213637,0.209146,0.218257
+Gradient boosting,black box,0.735668,0.722981,0.748395,0.682599,0.671253,0.694426,0.206308,0.201901,0.210585
+COMPAS score,reference,0.709789,0.69759,0.722166,0.660726,0.649376,0.672553,,,
+Rudin (2019) rule list,reference,0.654178,0.642726,0.66536,0.666883,0.655375,0.679034,,,

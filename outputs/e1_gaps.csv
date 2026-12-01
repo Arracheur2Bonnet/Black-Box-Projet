@@ -1,0 +1,5 @@
+comparison,auc_gap,auc_gap_low,auc_gap_high,accuracy_gap,accuracy_gap_low,accuracy_gap_high,brier_gap,brier_gap_low,brier_gap_high
+Gradient boosting minus Sparse logistic regression,0.004967,0.000711,0.009041,0.008425,0.000806,0.015716,-0.005682,-0.007294,-0.00394
+Gradient boosting minus Decision tree (depth <= 3),0.027885,0.021776,0.034127,0.0128,0.004537,0.020905,-0.007329,-0.00928,-0.00542
+Gradient boosting minus COMPAS score,0.025879,0.014398,0.037211,0.021873,0.009235,0.034353,,,
+Gradient boosting minus Rudin (2019) rule list,0.08149,0.072121,0.090281,0.015716,0.006319,0.024789,,,

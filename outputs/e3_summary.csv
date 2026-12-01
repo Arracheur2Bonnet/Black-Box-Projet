@@ -1,0 +1,16 @@
+quantity,value
+models trained,200.0
+models within 0.01 AUC of the best,144.0
+models kept,50.0
+lowest AUC among kept models,0.7186
+highest AUC among kept models,0.728
+people in the test set,1852.0
+global ranking: median Kendall tau between two models,0.9048
+global ranking: lowest Kendall tau between two models,0.6172
+global ranking: share of model pairs with identical ranking,0.3208
+global ranking: number of different variables ranked first,1.0
+local: average share of people with the same top variable in two models,0.9159
+local: share of people with the same top variable in all models,0.6398
+local: share of people with a variable whose effect clearly changes sign between models,0.1053
+prediction: median gap between highest and lowest predicted risk,0.1746
+prediction: share of people whose yes/no prediction differs between models,0.23

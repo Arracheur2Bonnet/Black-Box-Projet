@@ -123,8 +123,11 @@ docs/               methodology and results
 ```
 
 The data are not stored in this repository. The scripts download them into a
-local `data/` folder and write figures and result files into a local `outputs/`
-folder. Both folders are ignored by git.
+local `data/` folder and check each file against its SHA-256 fingerprint, given
+in `src/data.py`, so that a moved or changed source is detected. The result
+tables of our run are committed in `outputs/` (CSV and text files), so every
+number of the report can be checked without running anything; the scripts
+overwrite them with identical files. Figures are redrawn locally.
 
 ## Data sources
 

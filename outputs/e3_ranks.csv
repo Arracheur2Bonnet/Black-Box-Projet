@@ -1,0 +1,8 @@
+variable,rank 1,rank 2,rank 3,rank 4,rank 5,rank 6,rank 7
+age,0,50,0,0,0,0,0
+male,0,0,3,41,4,0,2
+priors_count,50,0,0,0,0,0,0
+juv_fel_count,0,0,0,0,0,19,31
+juv_misd_count,0,0,0,0,0,26,24
+juv_other_count,0,0,3,3,44,0,0
+felony_charge,0,0,44,5,0,0,1

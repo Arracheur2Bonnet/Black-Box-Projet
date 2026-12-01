@@ -1,0 +1,9 @@
+period,months,method,rmse,rmse_low,rmse_high,mae
+all months,429,Naive (no change),1.5243,0.7247,2.3039,0.8869
+all months,429,Autoregressive model,1.824,0.6267,2.9979,0.8323
+all months,429,Sparse linear model,1.5291,0.6958,2.3298,0.8327
+all months,429,Gradient boosting,1.5067,0.7628,2.2286,0.8659
+without Covid period,407,Naive (no change),0.9586,0.6558,1.3256,0.6862
+without Covid period,407,Autoregressive model,0.8158,0.5801,1.1241,0.6034
+without Covid period,407,Sparse linear model,0.9283,0.5992,1.3202,0.6354
+without Covid period,407,Gradient boosting,0.969,0.6364,1.2226,0.6791

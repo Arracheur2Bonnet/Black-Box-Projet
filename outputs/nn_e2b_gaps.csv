@@ -1,0 +1,5 @@
+comparison,mape_gap,mape_gap_low,mape_gap_high,rmse_gap,rmse_gap_low,rmse_gap_high
+Neural network minus Gradient boosting,-0.2608,-0.3702,-0.144,-25.2689,-37.1389,-11.9315
+Neural network minus Linear regression per half-hour,-0.5647,-0.6764,-0.3976,-36.2285,-45.6065,-24.574
+Neural network minus Additive model per half-hour,-0.3411,-0.4446,-0.2045,-25.4729,-46.1695,-7.9543
+Neural network minus Linear regression,-2.3924,-2.6797,-2.1682,-139.407,-165.6828,-117.3641

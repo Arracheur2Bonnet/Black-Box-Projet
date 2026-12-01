@@ -1,0 +1,6 @@
+== E1: neural network ==
+settings chosen in the 10 outer folds: {'mlpclassifier__alpha': 0.001, 'mlpclassifier__hidden_layer_sizes': (64, 32)}: 4 times, {'mlpclassifier__alpha': 0.1, 'mlpclassifier__hidden_layer_sizes': (64, 32)}: 3 times, {'mlpclassifier__alpha': 0.1, 'mlpclassifier__hidden_layer_sizes': (64,)}: 3 times
+
+== E2b: neural network ==
+chosen on the last 56 days of 2013: hidden layers (64,), alpha 0.01
+validation RMSE of the six candidates: (64,) alpha 0.0001: 207.3, (64,) alpha 0.01: 205.1, (128, 64) alpha 0.0001: 224.9, (128, 64) alpha 0.01: 229.0, (256, 128) alpha 0.0001: 229.1, (256, 128) alpha 0.01: 206.5
