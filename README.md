@@ -31,7 +31,10 @@ additive models as interpretable.
 | E2a | Does the black box win at forecasting unemployment? | US unemployment rate 12 months ahead, FRED-MD panel of monthly macroeconomic series | Naive forecast, autoregressive model, sparse linear model, gradient boosting | `src/e2a_unemployment.py` | 1.5 to 3 min |
 | E2b | Does the black box win at forecasting electricity demand? | Half-hourly electricity demand of Victoria (Australia), one day ahead | Naive forecast, linear regression, additive model, the same two fitted per half-hour, gradient boosting | `src/e2b_electricity.py` | 3 to 10 min |
 | E3 | Do equally accurate models give the same explanation and the same decision? | Same as E1 | 50 gradient boosting models with nearly the same accuracy; as a control, logistic regressions drawn in two ways | `src/e3_rashomon.py` | 1 min |
+| E4 | Do post-hoc explanations say what the black box does? (added after the oral) | Same as E3 | A tree and a logistic regression imitating each of the 50 boostings of E3; LIME without discretisation | `src/e4_fidelity.py` | 5 to 10 min |
 | NN | Would a neural network do better than the gradient boosting? (added after the oral) | Same as E1 and E2b | Multilayer perceptron, same protocol | `src/neural_network.py` | 15 min |
+| Check | Did the grid of E1 hold the black box back? (added after the oral) | Same as E1 | Gradient boosting with 20 settings, up to 2,000 trees | `src/e1_wider_grid.py` | 15 min |
+| Check | Did the grid of E2b hold the black box back? (added after the oral) | Same as E2b | Gradient boosting with 16 settings, up to 4,000 trees | `src/e2b_wider_grid.py` | 15 to 30 min |
 
 The protocol of each experiment and its limits are described in
 [docs/methodology.md](docs/methodology.md). The result tables are in
@@ -58,12 +61,22 @@ The protocol of each experiment and its limits are described in
 - **E3.** Fifty equally accurate black boxes agree on which variables matter
   overall. For one person, they sometimes disagree: for 23% of people, at
   least one of the 50 models gives a different yes/no prediction; between two
-  models, 4.1%. Equally accurate logistic regressions also disagree (16% to 25%
-  over 50 models, 4.2% to 6.1% between two), mostly about people whose risk is
-  close to 0.5: the instability comes largely from the multiplicity of good
-  models, not from the explanations. These shares depend on what "equally
-  good" means: counted over all the boostings within 0.01 of AUC the share is 25%, and asking also for a good Brier score brings it down to between 9% and 17%.
+  models, 4.1%. Equally accurate logistic regressions also disagree: between two
+  of them, for 4.2% of people, mostly people whose risk is close to 0.5, and the
+  shares stay close for both families when the models must also be well
+  calibrated. The instability comes from the multiplicity of good models, which
+  readable models share. When the regressions all see every row, their
+  explanations are steadier (same main variable in all 50 regressions for 82%
+  of people, against 64% for the boostings); when each sees 50 to 90% of the
+  rows, as each tree of a boosting does, the share is 65%.
 
+- **E4 (added after the oral).** Post-hoc explanations that approximate a
+  black box are not fully faithful to it. A tree of depth 3 trained to imitate
+  each of the 50 boostings of E3 gives the same decision for 94% of people, but
+  82% near the threshold; LIME puts the risk on the same side of 0.5 for 75%
+  (whether its random points are spread over the data or centred on the
+  person), almost always erring towards "new arrest", and names the same main
+  variable as exact SHAP values for 61%.
 - **Neural network (added after the oral).** On the recidivism data, a neural
   network does as well as the gradient boosting, not better. On electricity
   demand, the largest data set, it is the most accurate model (2.66% of error),
@@ -71,8 +84,9 @@ The protocol of each experiment and its limits are described in
 
 Taken together, interpretability cost little in our tests once the readable
 model was built with the same care as the black box: less than one point of
-accuracy on recidivism, nothing on unemployment, 0.3 point of error on
-electricity (0.6 point against the neural network); the black box found by
+accuracy on recidivism, no detectable cost on unemployment, 0.3 point of error
+on electricity (0.6 point, 17% of the readable model's error, against the
+neural network); the black box found by
 itself a structure that the readable model needed from domain knowledge. It is
 for the black box to show its advantage, against a readable model built with
 the same effort.
@@ -90,11 +104,11 @@ python src/run_all.py           # every experiment, then the report figures
 ```
 
 Each script downloads its data if needed, prints its result tables and writes
-its figure and result files in `outputs/`. Once the four experiments have
+its figure and result files in `outputs/`. Once the experiments have
 run, `python src/report_figures.py` draws the figures of the written report
 from these result files, in `outputs/report/`. The report uses the Archivo
-typeface; to draw the figures with it, pass the folder that contains its font
-files: `python src/report_figures.py --fonts <folder>`. Without it, the default
+typeface (free under the SIL Open Font License, from Google Fonts); to draw the
+figures with it, pass the folder that contains its font files: `python src/report_figures.py --fonts <folder>`. Without it, the default
 font of matplotlib is used and some labels may sit slightly differently. Every
 random step uses the seed set in `src/common.py`, so two runs give the same
 numbers.
@@ -118,6 +132,9 @@ src/data.py         download and preparation of the data sets
 src/e*.py           one script per experiment
 src/report_figures.py   figures of the written report
 src/neural_network.py   neural network as a second black box (E1, E2b)
+src/e4_fidelity.py      fidelity of post-hoc explanations (E4)
+src/e1_wider_grid.py    check of E1 with a wider grid for the gradient boosting
+src/e2b_wider_grid.py   check of E2b with a wider grid for the gradient boosting
 src/run_all.py      runs everything and prints the time of each step
 docs/               methodology and results
 ```

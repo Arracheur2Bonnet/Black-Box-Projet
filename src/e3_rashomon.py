@@ -18,7 +18,7 @@ Sensitivity (added after review): the same disagreement measures when
 Run:  python src/e3_rashomon.py
 Writes outputs/e3_summary.csv, e3_ranks.csv, e3_model_ranks.csv,
 e3_model_importance.csv, e3_example.csv, e3_example_models.csv, e3_control.csv,
-e3_sensitivity.csv and e3_figure.png.
+e3_sensitivity.csv, e3_sensitivity_control.csv and e3_figure.png.
 """
 
 import itertools
@@ -155,7 +155,8 @@ def logistic_control(X_train, y_train, X_test, y_test, subsample):
     variable to one prediction is exactly its coefficient times the gap between
     the person's value and the average value, which is also its SHAP value.
     Returns the predicted risks and the main variable of each person in each
-    kept model.
+    kept model, the number of good candidates, their AUC, and all the candidates
+    (for the sensitivity table).
     """
     rng = np.random.default_rng(SEED + 1)      # separate from the draws of the boostings
     candidates = []
@@ -176,7 +177,7 @@ def logistic_control(X_train, y_train, X_test, y_test, subsample):
         scaler, logit = candidates[i][1].named_steps["standardscaler"], candidates[i][1].named_steps["logisticregression"]
         contributions = (X_test.to_numpy() - scaler.mean_) / scaler.scale_ * logit.coef_[0]
         top.append(np.abs(contributions).argmax(axis=1))
-    return probas, np.array(top), len(good), aucs[kept]
+    return probas, np.array(top), len(good), aucs[kept], candidates
 
 
 def agreement_measures(probas, top):
@@ -267,14 +268,15 @@ def control_families(probas, top, X_train, y_train, X_test, y_test):
     only the penalty varies.
     """
     families = {"gradient boosting": (probas, top)}
+    candidates = {}
     for family, subsample in (("sparse logistic regression, each on 50-90% of rows", True),
                               ("sparse logistic regression, all rows", False)):
-        control_probas, control_top, control_good, control_aucs = logistic_control(
+        control_probas, control_top, control_good, control_aucs, candidates[family] = logistic_control(
             X_train, y_train, X_test, y_test, subsample)
         families[family] = (control_probas, control_top)
         print(f"\nControl ({family}): {control_good} of {N_CANDIDATES} within {AUC_TOLERANCE} AUC of the best; "
               f"{len(control_aucs)} kept, AUC from {control_aucs.min():.3f} to {control_aucs.max():.3f}")
-    return families
+    return families, candidates
 
 
 def central_95(values):
@@ -398,7 +400,12 @@ def main():
     sensitivity = sensitivity_table(candidates, y_test)
     sensitivity.to_csv(OUTPUT_DIR / "e3_sensitivity.csv", index=False)
     print(sensitivity.to_string(index=False))
-    families = control_families(probas, top, X_train, y_train, X_test, y_test)
+    families, control_candidates = control_families(probas, top, X_train, y_train, X_test, y_test)
+    # The same definitions of "equally good" applied to the regressions of the
+    # control (added after the oral presentation), so that both families are
+    # filtered alike.
+    pd.concat([sensitivity_table(c, y_test).assign(family=family) for family, c in control_candidates.items()]
+              ).to_csv(OUTPUT_DIR / "e3_sensitivity_control.csv", index=False)
     control = control_table(families, n_test)
     control.round(4).to_csv(OUTPUT_DIR / "e3_control.csv", index=False)
     print(control.round(3).to_string(index=False))

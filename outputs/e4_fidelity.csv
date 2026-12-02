@@ -1,0 +1,11 @@
+measure,value,low,high,lowest model,highest model,value for people with a risk from 0.4 to 0.6
+tree of depth 3 imitating the black box: same yes/no decision,0.9391,0.933,0.9452,0.905,0.9784,0.823
+logistic regression imitating the black box: same yes/no decision,0.9368,0.9286,0.9451,0.919,0.9665,0.7973
+LIME-style surrogate: risk on the same side of 0.5 as the black box,0.7503,0.7346,0.767,0.4779,0.8925,0.5652
+LIME-style surrogate: same main variable as exact SHAP,0.6087,0.5946,0.6226,0.3359,0.8229,0.5334
+LIME-style surrogate: same main variable with another random sample,0.9626,0.9605,0.9646,0.831,0.9989,0.961
+black box: predicts a new arrest,0.4157,0.3934,0.4371,0.2905,0.4384,0.4544
+LIME-style surrogate: predicts a new arrest,0.6588,0.6381,0.6777,0.4773,0.8126,0.87
+"LIME-style surrogate, draws around the person: risk on the same side of 0.5 as the black box",0.7503,0.7341,0.7672,0.4854,0.9039,0.56
+"LIME-style surrogate, draws around the person: same main variable as exact SHAP",0.4224,0.4079,0.4374,0.2592,0.709,0.5215
+"LIME-style surrogate, draws around the person: predicts a new arrest",0.6641,0.6432,0.6833,0.4962,0.811,0.8901

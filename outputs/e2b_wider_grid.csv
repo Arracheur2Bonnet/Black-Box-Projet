@@ -1,0 +1,4 @@
+method,mape,gap_of_regression_per_half_hour,gap_low,gap_high,chosen setting of the wider grid
+"Gradient boosting, wider grid",2.8875,0.3412,0.1455,0.4815,1000 trees of 16 leaves
+"Gradient boosting, grid of E2b",2.9248,0.3039,0.1143,0.4367,1000 trees of 16 leaves
+Linear regression per half-hour,3.2287,,,,1000 trees of 16 leaves

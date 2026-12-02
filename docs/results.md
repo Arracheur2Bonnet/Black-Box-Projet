@@ -346,7 +346,8 @@ What the numbers show:
   people concerned, 93% have a risk between 0.4 and 0.6, against 80% for the
   boostings. The instability thus comes largely from the multiplicity of good
   models (the Rashomon effect), which readable models share.
-- The size of these shares depends on the definition of "equally good": counted over all the boostings within 0.01 of AUC, the share is 25%; with a condition on the Brier score as well, it falls to between 9% and 17%.
+- The size of these shares depends on the definition of "equally good": counted over all the boostings within 0.01 of AUC, the share is 25%; with a condition on the Brier score as well, it falls to between 9% and 17%. With the same definitions applied to the regressions (`outputs/e3_sensitivity_control.csv`), the share between two models stays close for both families: 4.4% against 4.0%, 2.9% against 3.1% and 1.5% against 1.8% (regressions that see every row).
+- The explanations of the regressions are steadier: the main variable is the same in all 50 regressions for 82% of people when they see every row (65% when each sees part of the rows), against 64% for the boostings.
 - An explanation, like the reading of one readable model, describes one model,
   not what another equally good model would decide.
 
@@ -357,6 +358,79 @@ SHAP value is the number of priors (+1.94 against -1.00 for age). Model B (AUC
 +1.18 for priors). He is the most extreme disagreement found by searching all
 pairs of models and all people: he illustrates the effect, he does not measure
 it.
+
+## E4: post-hoc explanations of the 50 black boxes of E3 (added after the oral presentation)
+
+File: `outputs/e4_fidelity.csv`. Each share is averaged over the 50 black boxes;
+the interval resamples the 1,852 test people. "Near the threshold": people whose
+risk, averaged over the 50 models, is from 0.4 to 0.6 (28.8% of them).
+
+| Measure | Share [95% interval] | Lowest and highest model | Near the threshold |
+|---|---|---|---|
+| Tree of depth 3 imitating the black box: same yes/no decision | 93.9% [93.3, 94.5] | 90.5% to 97.8% | 82.3% |
+| Logistic regression imitating the black box: same decision | 93.7% [92.9, 94.5] | 91.9% to 96.7% | 79.7% |
+| LIME: risk on the same side of 0.5 as the black box | 75.0% [73.5, 76.7] | 47.8% to 89.3% | 56.5% |
+| LIME: same main variable as exact SHAP | 60.9% [59.5, 62.3] | 33.6% to 82.3% | 53.3% |
+| LIME: same main variable with another random sample | 96.3% [96.1, 96.5] | 83.1% to 99.9% | 96.1% |
+| Black box predicts a new arrest | 41.6% | | |
+| LIME predicts a new arrest | 65.9% | | |
+| LIME, points centred on the person: risk on the same side of 0.5 | 75.0% [73.4, 76.7] | 48.5% to 90.4% | 56.0% |
+| LIME, points centred on the person: same main variable as exact SHAP | 42.2% [40.8, 43.7] | 25.9% to 70.9% | 52.2% |
+| LIME, points centred on the person: predicts a new arrest | 66.4% | | |
+
+What the numbers show:
+
+- A readable model trained to imitate a black box gives its decision for 94% of
+  people, but for only 82% of those near the threshold, where decisions are the
+  hardest. For comparison, two equally accurate black boxes differ for 4.1% of
+  people (E3), and a tree of the same depth trained on the outcome is 1.3 points
+  of accuracy behind the black box (E1).
+- LIME's local model puts a quarter of people on the wrong side of the
+  threshold. It predicts a new arrest far more often than the black box (66%
+  against 42%), because its random points lie partly outside the data, where
+  the black box was never trained. Always answering "no" would agree with the
+  black box for 58.4% of people.
+- LIME and exact SHAP name the same main variable for 61% of people, while two
+  runs of LIME agree for 96%: the disagreement comes from the methods, not from
+  chance. LIME's main variable is its largest coefficient, as LIME shows it to
+  its user; SHAP's is the largest contribution in log-odds.
+- 98.7% of the people for whom LIME's decision differs from the black box's are
+  people for whom LIME predicts a new arrest and the black box does not.
+- Centring LIME's random points on the person (`sample_around_instance=True`)
+  leaves the share on the right side of 0.5 at 75%, and lowers the agreement
+  with SHAP on the main variable to 42%.
+
+## E1 with a wider grid for the gradient boosting (added after the oral presentation)
+
+File: `outputs/e1_wider_grid.csv`.
+
+| Gradient boosting | AUC | Accuracy | Gap to the logistic regression (accuracy) |
+|---|---|---|---|
+| Grid of E1 (6 settings) | 0.736 | 68.26% | 0.84 point [0.08, 1.57] |
+| Wider grid (20 settings, up to 2,000 trees) | 0.735 | 68.23% | 0.81 point [0.03, 1.56] |
+
+With the wider grid, the same setting (300 trees with two leaves) is chosen in
+7 folds out of 10: the edge of the grid did not hold the black box back.
+
+## E2b with a wider grid for the gradient boosting (added after the oral presentation)
+
+File: `outputs/e2b_wider_grid.csv`.
+
+| Gradient boosting | Chosen setting | MAPE | Regression per half-hour minus boosting |
+|---|---|---|---|
+| Grid of E2b (6 settings) | 1,000 trees of 8 leaves | 2.92% | 0.30 point [0.11, 0.44] |
+| Wider grid (16 settings, up to 4,000 trees) | 1,000 trees of 16 leaves | 2.89% | 0.34 point [0.15, 0.48] |
+
+The wider grid chooses a setting inside the grid and lowers the error of the
+gradient boosting by 0.04 point; the conclusion of E2b does not change.
+
+## Unemployment after 2022 (E2a, computed from `outputs/e2a_forecasts.csv`)
+
+From January 2022, the gradient boosting forecasts unemployment 1.5 points too
+high on average (5.4% against 3.9%). Its RMSE over these 45 months is 1.67,
+against 0.72 for the sparse linear model and 0.83 for the autoregression, and
+they make up 33% of its squared error outside the Covid period. Before March
+2020, its RMSE (0.84) is below that of the sparse linear model (0.95).
 
 ## A neural network as a second black box (added after the oral presentation)
 

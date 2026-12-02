@@ -1,0 +1,4 @@
+model,auc,accuracy,accuracy_gap_to_logistic,gap_low,gap_high,settings chosen in the 10 folds
+Sparse logistic regression,0.730701,0.674174,,,,
+"Gradient boosting, grid of E1",0.735668,0.682599,0.008425,0.000806,0.015716,"{'n_estimators': 300, 'num_leaves': 2}: 8; {'n_estimators': 100, 'num_leaves': 4}: 2"
+"Gradient boosting, wider grid",0.735385,0.682275,0.008101,0.000324,0.015554,"{'n_estimators': 300, 'num_leaves': 2}: 7; {'n_estimators': 100, 'num_leaves': 4}: 2; {'n_estimators': 300, 'num_leaves': 3}: 1"

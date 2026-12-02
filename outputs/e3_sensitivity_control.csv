@@ -1,0 +1,9 @@
+definition of equally good,models,share of people whose yes/no prediction differs between models,share of people whose yes/no prediction differs between two models,family
+AUC within 0.01 of the best,199,0.3159,0.0664,"sparse logistic regression, each on 50-90% of rows"
+AUC within 0.01 and Brier score within 0.001 of the best,143,0.156,0.0357,"sparse logistic regression, each on 50-90% of rows"
+AUC within 0.01 and Brier score within 0.002 of the best,158,0.1701,0.0378,"sparse logistic regression, each on 50-90% of rows"
+AUC within 0.01 and Brier score within 0.005 of the best,171,0.2014,0.0436,"sparse logistic regression, each on 50-90% of rows"
+AUC within 0.01 of the best,200,0.1825,0.0437,"sparse logistic regression, all rows"
+AUC within 0.01 and Brier score within 0.001 of the best,157,0.0518,0.015,"sparse logistic regression, all rows"
+AUC within 0.01 and Brier score within 0.002 of the best,165,0.0707,0.018,"sparse logistic regression, all rows"
+AUC within 0.01 and Brier score within 0.005 of the best,183,0.1172,0.0287,"sparse logistic regression, all rows"

@@ -362,8 +362,78 @@ effect; it does not measure it.
   two models (4.1%) does not. It also depends on what "equally good" means: with
   a condition on the Brier score as well as on the AUC, it falls from 25% (all the boostings within 0.01 of AUC) to between 9% and 17% (`outputs/e3_sensitivity.csv`). The design of the control matters as
   well: the logistic regressions disagree for 25% of people when each sees part
-  of the rows, and for 16% when all see every row.
+  of the rows, and for 16% when all see every row. Applied to the regressions as
+  well (added after the oral presentation, `outputs/e3_sensitivity_control.csv`),
+  the same definitions give a share between two models close to that of the
+  boostings: 4.4% against 4.0% with the AUC alone, 2.9% against 3.1% and 1.5%
+  against 1.8% with the Brier condition (regressions that see every row).
 - SHAP describes what a model does, not what causes re-arrest.
+
+## E4: are post-hoc explanations faithful to the black box? (added after the oral presentation)
+
+Script: `src/e4_fidelity.py` (about 5 to 10 minutes)
+
+### Idea
+
+Rudin's first claim is that an explanation of a black box cannot be fully
+faithful to it. E3 does not test it, since exact SHAP values add up to the
+prediction of a sum of trees. E4 takes two common kinds of explanation that do
+approximate the black box, and counts how often they say what it does.
+
+### Protocol
+
+1. The black boxes are the 50 equally accurate gradient boostings of E3: same
+   data, same split, same random draws (checked against `e3_model_ranks.csv`).
+2. Global surrogate: a decision tree of depth 3, and a logistic regression with
+   an L1 penalty (C = 1), each trained on the training rows to reproduce the
+   yes/no decisions of the black box. Fidelity is the share of test people for
+   whom the surrogate gives the same decision as the black box.
+3. Local surrogate, built as LIME does when continuous inputs are not
+   discretised (`discretize_continuous=False`, the setting used by Slack et
+   al., 2020): 5,000 points are drawn from normal laws with the mean and
+   standard deviation of the training data, weighted by LIME's default kernel
+   (square root of exp(-d²/w²), w = 0.75·√7, on standardised inputs), and a
+   ridge regression (penalty 1) of the black-box risk is fitted to them for each
+   person. As in LIME, the main variable is the one with the largest absolute
+   coefficient. The `lime` package itself is not used; its method comes down to
+   these few lines. As a sensitivity check (added after review), the same
+   surrogate is also fitted with LIME's option `sample_around_instance=True`:
+   1,000 points per person, drawn around the person with the standard
+   deviations of the training data.
+4. Measures, averaged over the 50 black boxes: same yes/no decision as the black
+   box; for the local surrogate, risk on the same side of 0.5, same main
+   variable as exact SHAP, same main variable with another random sample.
+   Intervals: 2,000 resamples of the 1,852 test people.
+
+### Limits
+
+- The normal draws ignore that some inputs are counts or 0/1 variables, so many
+  points lie outside the data. This is how LIME behaves with this setting, and
+  it is what Slack et al. exploit; a discretised LIME could do better.
+- LIME's main variable is read from its coefficients, SHAP's from contributions
+  in log-odds: the comparison is between what each method shows its user, not
+  between two estimates of the same quantity.
+- The black boxes are those of E3, chosen on the set used to compare them.
+
+## A wider grid for the gradient boosting of E2b (added after the oral presentation)
+
+Script: `src/e2b_wider_grid.py` (15 to 30 minutes)
+
+In E2b the gradient boosting chose 1,000 trees with 8 leaves, at the edge of
+its grid. The grid is widened to 16 settings (4, 8, 16 or 31 leaves; 300 to
+4,000 trees), the setting is chosen on the same validation weeks, and the
+chosen model forecasts 2014 with the same monthly refits. Its MAPE is compared
+with that of the regression per half-hour on the same block-bootstrap
+resamples.
+
+## A wider grid for the gradient boosting of E1 (added after the oral presentation)
+
+Script: `src/e1_wider_grid.py` (about 15 minutes)
+
+In E1 the gradient boosting chose 300 trees with two leaves in 8 folds out of
+10, the edge of its grid. The same nested cross-validation was run with 20
+settings (2, 3, 4 or 8 leaves; 100 to 2,000 trees). The main results of E1 are
+left unchanged; this is a check of whether the grid held the black box back.
 
 ## A neural network as a second black box (added after the oral presentation)
 

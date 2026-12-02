@@ -1,4 +1,4 @@
-"""Run the four experiments, then draw the figures of the report.
+"""Run the experiments, then draw the figures of the report.
 
 Run:  python src/run_all.py [--fonts FOLDER]
 
@@ -24,6 +24,7 @@ STEPS = [
     ("E2b", "e2b_electricity.py"),
     ("E3", "e3_rashomon.py"),
     ("Neural network (added after the oral)", "neural_network.py"),
+    ("E4 (added after the oral)", "e4_fidelity.py"),
     ("Report figures", "report_figures.py"),
 ]
 

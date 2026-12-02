@@ -95,7 +95,7 @@ def figure_e1():
     # 45.5%. e1_compas.py prints it but writes it in no file, so it is set here.
     baseline = 0.545
 
-    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 1.7))
+    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 1.55))
     bars_with_intervals(ax, rows, baseline, "{:.3f}")
     ax.set_xlim(baseline, 0.715)
     ax.set_xticks([baseline, 0.58, 0.62, 0.66, 0.70], ["0.545\nalways “no”", "0.58", "0.62", "0.66", "0.70"])
@@ -162,9 +162,8 @@ def figure_e2b():
     rows.append(("Neural network", BLACK_BOX, *network[["mape", "mape_low", "mape_high"]]))
     coefficients = pd.read_csv(OUTPUT_DIR / "e2b_halfhour_coefficients.csv")
 
-    fig, (left, right) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 1.95), gridspec_kw={"width_ratios": [1.75, 1]})
+    fig, (left, right) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 1.7), gridspec_kw={"width_ratios": [1.75, 1]})
     bars_with_intervals(left, rows, 0, "{:.1f}%")
-    left.axhline(2.5, color=MUTE, linewidth=0.6, linestyle=":")   # the three models below were added later
     left.set_xlim(0, 10.6)
     left.set_xticks([0, 2, 4, 6, 8], ["0%", "2%", "4%", "6%", "8%"])
     left.set_xlabel("average forecast error (lower is better)")
@@ -190,7 +189,7 @@ def figure_e3():
     example = pd.read_csv(OUTPUT_DIR / "e3_example.csv").set_index("variable")
     two_models = pd.read_csv(OUTPUT_DIR / "e3_example_models.csv").set_index("model")
 
-    fig, (left, right) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 1.95), gridspec_kw={"width_ratios": [1.25, 1]})
+    fig, (left, right) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 1.7), gridspec_kw={"width_ratios": [1.25, 1]})
     # One cell per variable and rank (ranks 1 to 7, one per variable); the darker
     # the cell, the more of the 50 models give that rank.
     for row, variable in enumerate(order):
@@ -224,9 +223,9 @@ def figure_e3():
     right.set_title("One man, two models")
     right.tick_params(axis="x", colors=MUTE)
     colour_key(right, ((BLACK_BOX, f"model A: risk {two_models.loc['A', 'predicted_risk']:.2f}", -0.42),
-                       (REFERENCE, f"model B: risk {two_models.loc['B', 'predicted_risk']:.2f}", 0.28)), y=-0.49, gap=0.05)
+                       (REFERENCE, f"model B: risk {two_models.loc['B', 'predicted_risk']:.2f}", 0.28)), y=-0.64, gap=0.05)
     fig.tight_layout(pad=0.4, w_pad=1.4)
-    fig.subplots_adjust(bottom=0.31)
+    fig.subplots_adjust(bottom=0.36)
     save(fig, "fig4_e3_explanations")
 
 

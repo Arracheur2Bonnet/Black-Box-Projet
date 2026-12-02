@@ -19,7 +19,7 @@ LIGHTGBM_REPRODUCIBLE = dict(n_jobs=1, deterministic=True, force_row_wise=True, 
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"        # downloaded files, ignored by git
-OUTPUT_DIR = ROOT / "outputs"   # figures and result files, ignored by git
+OUTPUT_DIR = ROOT / "outputs"   # result tables (committed) and figures (redrawn, ignored by git)
 
 # Colours of the quick-look figure that each experiment script draws
 # (outputs/e*_figure.png). The figures of the report use their own colours,
