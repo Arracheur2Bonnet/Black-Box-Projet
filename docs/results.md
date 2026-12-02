@@ -491,7 +491,7 @@ What the numbers show:
   Both black boxes are slightly ahead of the logistic regression.
 - On electricity demand, the network is the most accurate model, ahead of the
   gradient boosting. The best readable model within our criterion, the
-  regression per half-hour, is 0.56 point behind it, about a fifth of its error.
+  regression per half-hour, is 0.56 point behind it, 17% of the regression's error.
 - The size of the data matters. On tabular data of medium size, tree ensembles
   usually match or beat neural networks (Grinsztajn et al., 2022); the network
   gains only on the largest of our data sets.

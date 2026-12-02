@@ -84,8 +84,8 @@ The protocol of each experiment and its limits are described in
   0.56 point ahead of the regression per half-hour.
 
 Taken together, interpretability cost little in our tests once the readable
-model was built with the same care as the black box: less than one point of
-accuracy on recidivism, no detectable cost on unemployment, 0.3 point of error
+model was built with the same care as the black box: 0.84 point of accuracy
+on recidivism (95% interval 0.08 to 1.57), no detectable cost on unemployment, 0.3 point of error
 on electricity (0.6 point, 17% of the readable model's error, against the
 neural network); the black box found by
 itself a structure that the readable model needed from domain knowledge. It is
