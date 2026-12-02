@@ -139,6 +139,8 @@ src/e1_wider_grid.py    check of E1 with a wider grid for the gradient boosting
 src/e2b_wider_grid.py   check of E2b with a wider grid for the gradient boosting
 src/run_all.py      runs everything and prints the time of each step
 docs/               methodology and results
+report/             the written report (PDF)
+slides/             the slide deck (HTML, open in a browser; PDF)
 ```
 
 The data are not stored in this repository. The scripts download them into a
