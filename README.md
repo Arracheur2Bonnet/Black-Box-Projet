@@ -34,6 +34,7 @@ additive models as interpretable.
 | E4 | Do post-hoc explanations say what the black box does? (added after the oral) | Same as E3 | A tree and a logistic regression imitating each of the 50 boostings of E3; LIME without discretisation | `src/e4_fidelity.py` | 5 to 10 min |
 | NN | Would a neural network do better than the gradient boosting? (added after the oral) | Same as E1 and E2b | Multilayer perceptron, same protocol | `src/neural_network.py` | 15 min |
 | Check | Did the grid of E1 hold the black box back? (added after the oral) | Same as E1 | Gradient boosting with 20 settings, up to 2,000 trees | `src/e1_wider_grid.py` | 15 min |
+| Check | Does our implementation of LIME match the `lime` package? (added after review) | Same as E4 | `lime` 0.2.0.1 on 10 black boxes and 300 people | `src/e4_lime_package.py` | 10 to 20 min |
 | Check | Did the grid of E2b hold the black box back? (added after the oral) | Same as E2b | Gradient boosting with 16 settings, up to 4,000 trees | `src/e2b_wider_grid.py` | 15 to 30 min |
 
 The protocol of each experiment and its limits are described in
@@ -133,6 +134,7 @@ src/e*.py           one script per experiment
 src/report_figures.py   figures of the written report
 src/neural_network.py   neural network as a second black box (E1, E2b)
 src/e4_fidelity.py      fidelity of post-hoc explanations (E4)
+src/e4_lime_package.py  check of E4 against the lime package
 src/e1_wider_grid.py    check of E1 with a wider grid for the gradient boosting
 src/e2b_wider_grid.py   check of E2b with a wider grid for the gradient boosting
 src/run_all.py      runs everything and prints the time of each step

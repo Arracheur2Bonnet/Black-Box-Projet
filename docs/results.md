@@ -400,6 +400,22 @@ What the numbers show:
   leaves the share on the right side of 0.5 at 75%, and lowers the agreement
   with SHAP on the main variable to 42%.
 
+## E4: our implementation of LIME against the `lime` package (added after review)
+
+File: `outputs/e4_lime_package.csv` (script `src/e4_lime_package.py`). The
+package (lime 0.2.0.1, `discretize_continuous=False`) explains the first 10 of
+the 50 black boxes for 300 test people drawn at random, 3,000 cases in all.
+
+| Measure (mean over the 10 black boxes) | Package | Our implementation |
+|---|---|---|
+| Same side of 0.5 as the black box | 79.3% | 79.2% |
+| Same main variable as exact SHAP | 59.7% | 59.8% |
+| Predicts a new arrest | 58.4% | 58.5% |
+
+The two versions put the person on the same side of 0.5 in 99.6% of the cases
+and name the same main variable in 96.6%: the figures of E4 do not depend on
+our implementation.
+
 ## E1 with a wider grid for the gradient boosting (added after the oral presentation)
 
 File: `outputs/e1_wider_grid.csv`.

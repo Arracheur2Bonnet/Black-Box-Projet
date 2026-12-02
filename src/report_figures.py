@@ -99,7 +99,7 @@ def figure_e1():
     bars_with_intervals(ax, rows, baseline, "{:.3f}")
     ax.set_xlim(baseline, 0.715)
     ax.set_xticks([baseline, 0.58, 0.62, 0.66, 0.70], ["0.545\nalways “no”", "0.58", "0.62", "0.66", "0.70"])
-    ax.set_xlabel("accuracy on people the model has not seen")
+    ax.set_xlabel("accuracy (models we trained: on people they have not seen)")
     colour_key(ax, ((INTERPRETABLE, "interpretable", 0.0), (BLACK_BOX, "black box", 0.2),
                     (REFERENCE, "reference, not trained by us", 0.36)))
     fig.tight_layout(pad=0.4)
@@ -217,7 +217,7 @@ def figure_e3():
     shown = ["priors_count", "age", "felony_charge"]
     for position, variable in enumerate(reversed(shown)):
         right.barh(position + 0.19, example.loc[variable, "SHAP in model A"], height=0.36, color=BLACK_BOX)
-        right.barh(position - 0.19, example.loc[variable, "SHAP in model B"], height=0.36, color=REFERENCE)
+        right.barh(position - 0.19, example.loc[variable, "SHAP in model B"], height=0.36, color=MUTE)
     labels = [f"{VARIABLE_NAMES[v]} = {example.loc[v, 'value for this person']:g}".replace("felony charge = 0", "no felony charge")
               for v in reversed(shown)]
     right.set_yticks(range(len(shown)), labels)
@@ -226,7 +226,7 @@ def figure_e3():
     right.set_title("One man, two models")
     right.tick_params(axis="x", colors=MUTE)
     colour_key(right, ((BLACK_BOX, f"model A: risk {two_models.loc['A', 'predicted_risk']:.2f}", -0.42),
-                       (REFERENCE, f"model B: risk {two_models.loc['B', 'predicted_risk']:.2f}", 0.28)), y=-0.64, gap=0.05)
+                       (MUTE, f"model B: risk {two_models.loc['B', 'predicted_risk']:.2f}", 0.28)), y=-0.64, gap=0.05)
     fig.tight_layout(pad=0.4, w_pad=1.4)
     fig.subplots_adjust(bottom=0.36)
     save(fig, "fig4_e3_explanations")

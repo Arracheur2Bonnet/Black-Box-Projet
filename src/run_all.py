@@ -25,6 +25,7 @@ STEPS = [
     ("E3", "e3_rashomon.py"),
     ("Neural network (added after the oral)", "neural_network.py"),
     ("E4 (added after the oral)", "e4_fidelity.py"),
+    ("E4 against the lime package (added after review)", "e4_lime_package.py"),
     ("E1 wider grid (added after the oral)", "e1_wider_grid.py"),
     ("E2b wider grid (added after the oral)", "e2b_wider_grid.py"),
     ("Report figures", "report_figures.py"),

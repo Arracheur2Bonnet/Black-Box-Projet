@@ -400,6 +400,9 @@ approximate the black box, and counts how often they say what it does.
    surrogate is also fitted with LIME's option `sample_around_instance=True`:
    1,000 points per person, drawn around the person with the standard
    deviations of the training data.
+5. Check against the package (added after review, `src/e4_lime_package.py`):
+   `lime` 0.2.0.1 with `discretize_continuous=False` explains 10 of the black
+   boxes for 300 test people, and its results are compared with ours.
 4. Measures, averaged over the 50 black boxes: same yes/no decision as the black
    box; for the local surrogate, risk on the same side of 0.5, same main
    variable as exact SHAP, same main variable with another random sample.
