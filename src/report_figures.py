@@ -133,7 +133,8 @@ def figure_e2a():
     ax.plot(dates, f["actual"], color="#C9C1AE", linewidth=2.6, label="actual rate")
     ax.plot(dates, f["Autoregressive model"], color=INTERPRETABLE, linewidth=1.1,
             label=f"autoregression: {error['Autoregressive model']:.2f}")
-    ax.plot(dates, f["Sparse linear model"], color=ADDITIVE, linewidth=1.1,
+    # dashed, so that the two orange curves stay apart in print
+    ax.plot(dates, f["Sparse linear model"], color=ADDITIVE, linewidth=1.1, linestyle=(0, (3, 1.5)),
             label=f"sparse linear model: {error['Sparse linear model']:.2f}")
     ax.plot(dates, f["Gradient boosting"], color=BLACK_BOX, linewidth=0.95,
             label=f"gradient boosting (black box): {error['Gradient boosting']:.2f}")
@@ -166,8 +167,10 @@ def figure_e2b():
     bars_with_intervals(left, rows, 0, "{:.1f}%")
     left.set_xlim(0, 10.6)
     left.set_xticks([0, 2, 4, 6, 8], ["0%", "2%", "4%", "6%", "8%"])
-    left.set_xlabel("average forecast error (lower is better)")
-    left.set_title("Error over the year 2014")
+    left.set_xlabel("average forecast error in 2014 (lower is better)")
+    # the key takes the place of the panel title; it starts above the labels of the bars
+    colour_key(left, ((INTERPRETABLE, "interpretable", -0.62), (ADDITIVE, "beyond our criterion", -0.25),
+                      (BLACK_BOX, "black box", 0.29), (REFERENCE, "reference", 0.61)), y=1.02, gap=0.04)
 
     hours = coefficients["half_hour"] / 2
     right.plot(hours, coefficients["cooling_degrees"], color=INTERPRETABLE, linewidth=1.8)

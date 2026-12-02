@@ -100,7 +100,7 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # macOS, Linux
 pip install -r requirements.txt
-python src/run_all.py           # every experiment, then the report figures
+python src/run_all.py           # every experiment and check, then the report figures (1 to 1.5 h)
 ```
 
 Each script downloads its data if needed, prints its result tables and writes

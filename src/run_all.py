@@ -5,8 +5,8 @@ Run:  python src/run_all.py [--fonts FOLDER]
 Each script runs in its own Python process, exactly as when it is started by
 hand, so the result files are the same as with separate runs. The figures of
 the report come last because they are drawn from the result files of the
-experiments. --fonts is passed on to report_figures.py. Most of the time goes
-to E2b, which takes about 10 minutes.
+experiments. --fonts is passed on to report_figures.py. The whole run takes about
+1 to 1.5 hours, most of it for the neural network and the two wider grids.
 """
 
 import argparse
@@ -25,6 +25,8 @@ STEPS = [
     ("E3", "e3_rashomon.py"),
     ("Neural network (added after the oral)", "neural_network.py"),
     ("E4 (added after the oral)", "e4_fidelity.py"),
+    ("E1 wider grid (added after the oral)", "e1_wider_grid.py"),
+    ("E2b wider grid (added after the oral)", "e2b_wider_grid.py"),
     ("Report figures", "report_figures.py"),
 ]
 
