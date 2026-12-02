@@ -9,3 +9,6 @@ LIME-style surrogate: predicts a new arrest,0.6588,0.6381,0.6777,0.4773,0.8126,0
 "LIME-style surrogate, draws around the person: risk on the same side of 0.5 as the black box",0.7503,0.7341,0.7672,0.4854,0.9039,0.56
 "LIME-style surrogate, draws around the person: same main variable as exact SHAP",0.4224,0.4079,0.4374,0.2592,0.709,0.5215
 "LIME-style surrogate, draws around the person: predicts a new arrest",0.6641,0.6432,0.6833,0.4962,0.811,0.8901
+"LIME-style surrogate, points around the person, kernel three times narrower: risk on the same side of 0.5 as the black box",0.8013,0.7872,0.816,0.5259,0.9012,0.5969
+"LIME-style surrogate, points around the person, kernel three times narrower: same main variable as exact SHAP",0.4057,0.391,0.4205,0.2235,0.6841,0.4967
+"LIME-style surrogate, points around the person, kernel three times narrower: predicts a new arrest",0.6111,0.5894,0.6308,0.4617,0.7646,0.8464

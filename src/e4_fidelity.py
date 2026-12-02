@@ -73,7 +73,7 @@ def lime_style(model, X_train, X_test, seed):
     return local_risk, coef[:, 1:]
 
 
-def lime_around(model, X_train, X_test, seed):
+def lime_around(model, X_train, X_test, seed, width_factor=0.75):
     """The same surrogate with LIME's option sample_around_instance=True (added after review).
 
     The draws are now centred on the person, with the standard deviations of
@@ -88,7 +88,7 @@ def lime_around(model, X_train, X_test, seed):
     x = X_test.to_numpy()
     points = (x[:, None, :] + offsets[None, :, :] * std).reshape(-1, len(mean))
     target = model.predict_proba(pd.DataFrame(points, columns=X_train.columns))[:, 1].reshape(len(x), -1)
-    width = 0.75 * np.sqrt(len(mean))
+    width = width_factor * np.sqrt(len(mean))
     weights = np.sqrt(np.exp(-(offsets ** 2).sum(axis=1) / width ** 2))
     design = np.hstack([np.ones((len(offsets), 1)), offsets])
     penalty = np.eye(design.shape[1])
@@ -134,7 +134,10 @@ def main():
         "LIME-style surrogate: predicts a new arrest",
         "LIME-style surrogate, draws around the person: risk on the same side of 0.5 as the black box",
         "LIME-style surrogate, draws around the person: same main variable as exact SHAP",
-        "LIME-style surrogate, draws around the person: predicts a new arrest")}
+        "LIME-style surrogate, draws around the person: predicts a new arrest",
+        "LIME-style surrogate, points around the person, kernel three times narrower: risk on the same side of 0.5 as the black box",
+        "LIME-style surrogate, points around the person, kernel three times narrower: same main variable as exact SHAP",
+        "LIME-style surrogate, points around the person, kernel three times narrower: predicts a new arrest")}
     names = list(per_person)
     for m, model in enumerate(models):
         tree, logistic = global_surrogates(model, X_train, X_test)
@@ -152,6 +155,13 @@ def main():
         per_person[names[7]].append((around_risk >= DECISION_THRESHOLD) == decisions[m])
         per_person[names[8]].append(np.abs(around_weights).argmax(axis=1) == shap_top[m])
         per_person[names[9]].append(around_risk >= DECISION_THRESHOLD)
+        # Sensitivity to LIME's kernel width (added after review): a third of the default. With draws
+        # spread over the data, so narrow a kernel leaves some people with no point nearby, so the
+        # draws are centred on the person here.
+        narrow_risk, narrow_weights = lime_around(model, X_train, X_test, seed=SEED + 3000 + m, width_factor=0.25)
+        per_person[names[10]].append((narrow_risk >= DECISION_THRESHOLD) == decisions[m])
+        per_person[names[11]].append(np.abs(narrow_weights).argmax(axis=1) == shap_top[m])
+        per_person[names[12]].append(narrow_risk >= DECISION_THRESHOLD)
 
     # Each share is averaged over the 50 models; its interval resamples the people.
     people = bootstrap_indices(len(X_test), N_BOOTSTRAP, seed=SEED + 3)

@@ -399,7 +399,10 @@ approximate the black box, and counts how often they say what it does.
    these few lines. As a sensitivity check (added after review), the same
    surrogate is also fitted with LIME's option `sample_around_instance=True`:
    1,000 points per person, drawn around the person with the standard
-   deviations of the training data.
+   deviations of the training data. A second check uses a kernel three times
+   narrower (0.25·√7), with the points centred on the person: with points
+   spread over the data, so narrow a kernel leaves some people with no point
+   nearby.
 4. Measures, averaged over the 50 black boxes: same yes/no decision as the black
    box; for the local surrogate, risk on the same side of 0.5, same main
    variable as exact SHAP, same main variable with another random sample.

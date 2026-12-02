@@ -377,6 +377,9 @@ risk, averaged over the 50 models, is from 0.4 to 0.6 (28.8% of them).
 | LIME, points centred on the person: risk on the same side of 0.5 | 75.0% [73.4, 76.7] | 48.5% to 90.4% | 56.0% |
 | LIME, points centred on the person: same main variable as exact SHAP | 42.2% [40.8, 43.7] | 25.9% to 70.9% | 52.2% |
 | LIME, points centred on the person: predicts a new arrest | 66.4% | | |
+| LIME, points centred on the person, kernel three times narrower: risk on the same side of 0.5 | 80.1% [78.7, 81.6] | 52.6% to 90.1% | 59.7% |
+| LIME, same, narrower kernel: same main variable as exact SHAP | 40.6% [39.1, 42.1] | 22.4% to 68.4% | 49.7% |
+| LIME, same, narrower kernel: predicts a new arrest | 61.1% | | |
 
 What the numbers show:
 
